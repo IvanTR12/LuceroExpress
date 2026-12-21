@@ -63,6 +63,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
             Tarjetas Wallet
           </button>
+          <button class="nav-btn" id="tab-casillero" onclick="switchTab('casillero')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+            Casillero & Clientes
+          </button>
         </nav>
 
         <div class="header-actions">
@@ -348,6 +352,119 @@
 
         <div id="wallet-studio-content" class="wallet-studio-grid">
           <!-- Injected dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CASILLERO & CLIENTES (STEPY TRACKING) -->
+    <section id="view-casillero" class="view-section">
+      <!-- Sync Header Card -->
+      <div class="admin-card">
+        <div class="card-header">
+          <div>
+            <h2>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A900" stroke-width="2.4"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+              Recibidos en Casillero (Stephy Tracking)
+            </h2>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Portal origen: <strong>gonavicargo / Lucero Express [132]</strong> (Miami Warehouse)
+            </p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-primary btn-sm" onclick="handleStephySync()">
+              🔄 Sincronizar con Stephy
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Receipt #</th>
+                <th>Fecha</th>
+                <th>Shipper</th>
+                <th>Consignee</th>
+                <th>Trackings</th>
+                <th>Piezas / Peso / Vol.</th>
+                <th>Estatus</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="receipts-table-body">
+              <tr><td colspan="8" style="text-align:center; padding:24px;">Cargando recibos de casillero...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Create Client + Clients Table -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h2>Clientes & Consignees</h2>
+          <span class="badge-pill">Sincronizable con Stephy</span>
+        </div>
+
+        <form id="create-client-form" onsubmit="handleCreateClient(event)" style="margin-bottom:24px;">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="cli_nombre">Nombre Completo <span class="req">*</span></label>
+              <input type="text" id="cli_nombre" placeholder="Ej: Comercializadora Caracas C.A." required>
+            </div>
+            <div class="form-group">
+              <label for="cli_email">Correo Electrónico</label>
+              <input type="email" id="cli_email" placeholder="cliente@empresa.com">
+            </div>
+            <div class="form-group">
+              <label for="cli_telefono">Teléfono</label>
+              <input type="text" id="cli_telefono" placeholder="+58 412 0000000">
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="cli_direccion">Dirección</label>
+              <input type="text" id="cli_direccion" placeholder="Av. Principal, Valencia">
+            </div>
+            <div class="form-group">
+              <label for="cli_ciudad">Ciudad</label>
+              <input type="text" id="cli_ciudad" placeholder="Valencia">
+            </div>
+            <div class="form-group">
+              <label for="cli_destino">Destino Venezuela</label>
+              <select id="cli_destino">
+                <option value="CARACAS">CARACAS</option>
+                <option value="VALENCIA">VALENCIA</option>
+                <option value="LA GUAIRA">LA GUAIRA</option>
+                <option value="MARACAIBO">MARACAIBO</option>
+                <option value="BARQUISIMETO">BARQUISIMETO</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:8px;">
+            <label class="checkbox-container">
+              <input type="checkbox" id="cli_sync_stephy">
+              <span>Enviar también (POST) a Stephy Tracking como New Consignee</span>
+            </label>
+            <button type="submit" class="btn-primary btn-sm">Guardar Cliente</button>
+          </div>
+        </form>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Stephy ID</th>
+                <th>Nombre Completo</th>
+                <th>Correo / Teléfono</th>
+                <th>Ciudad / Destino</th>
+                <th>Estatus</th>
+              </tr>
+            </thead>
+            <tbody id="clients-table-body">
+              <tr><td colspan="5" style="text-align:center; padding:24px;">Cargando clientes...</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

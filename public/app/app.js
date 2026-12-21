@@ -16,6 +16,8 @@ const STATUS_STEPS = [
 const STORAGE_KEYS = {
   SHIPMENTS: 'lucero_lcl_shipments_v1',
   LOGS: 'lucero_lcl_notification_logs_v1',
+  CLIENTS: 'lucero_lcl_clients_v1',
+  RECEIPTS: 'lucero_lcl_receipts_v1',
   API_URL: 'lucero_lcl_api_url'
 };
 
@@ -178,22 +180,40 @@ function ensureLocalSeed() {
   if (!localStorage.getItem(STORAGE_KEYS.SHIPMENTS)) {
     localStorage.setItem(STORAGE_KEYS.SHIPMENTS, JSON.stringify(getDefaultSeedShipments()));
   }
-  if (!localStorage.getItem(STORAGE_KEYS.LOGS)) {
-    const initialLogs = [
+  if (!localStorage.getItem(STORAGE_KEYS.CLIENTS)) {
+    localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify([
       {
-        time: new Date().toISOString(),
-        type: 'EMAIL_ONBOARDING',
-        code: 'EXP-2026-001',
-        detail: 'Correo único de onboarding enviado con enlace Smart Wallet.'
-      },
-      {
-        time: new Date().toISOString(),
-        type: 'WALLET_PUSH',
-        code: 'EXP-2026-001',
-        detail: 'Push enviado a Apple Wallet: Estatus "En tránsito marítimo".'
+        id: 1,
+        stephy_id: '2188',
+        nombre_completo: 'LUCERO EXPRESS',
+        email: 'info@lucero.com.ve',
+        telefono_1: '+58 422 3002525',
+        ciudad: 'Valencia',
+        pais: 'VENEZUELA',
+        destino: 'CARACAS',
+        estatus: 'Active'
       }
-    ];
-    localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(initialLogs));
+    ]));
+  }
+  if (!localStorage.getItem(STORAGE_KEYS.RECEIPTS)) {
+    localStorage.setItem(STORAGE_KEYS.RECEIPTS, JSON.stringify([
+      {
+        id: 1,
+        stephy_receipt_no: '30946',
+        fecha: 'Dec 14, 2026',
+        warehouse: 'MIAMI',
+        shipper_nombre: 'AMAZON [227]',
+        consignee_nombre: 'LUCERO EXPRESS [2188]',
+        trackings: 'TBA337465914063',
+        piezas: 1,
+        peso_lb: 5.0,
+        peso_vol_lb: 1.0,
+        volumen_cuft: 1.0,
+        valor_total: 0,
+        status_stephy: 'Warehouse',
+        envio_codigo: null
+      }
+    ]));
   }
 }
 
@@ -250,7 +270,7 @@ function handleDeepLinks() {
 }
 
 function switchTab(tabName) {
-  const tabs = ['tracking', 'admin', 'wallet'];
+  const tabs = ['tracking', 'admin', 'wallet', 'casillero'];
   tabs.forEach(name => {
     const btn = document.getElementById(`tab-${name}`);
     const view = document.getElementById(`view-${name}`);
@@ -262,6 +282,8 @@ function switchTab(tabName) {
     loadAdminShipments();
   } else if (tabName === 'wallet') {
     populateWalletSelector();
+  } else if (tabName === 'casillero') {
+    loadCasilleroData();
   }
 }
 
@@ -1096,4 +1118,153 @@ function escapeHtml(str) {
 
 function escapeJs(str) {
   return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+// ------------------------------------------------------------------
+// Casillero & Clientes (Stephy Tracking Integration)
+// ------------------------------------------------------------------
+async function loadCasilleroData() {
+  let clients = [];
+  let receipts = [];
+
+  if (appMode === 'api') {
+    try {
+      const [cRes, rRes] = await Promise.all([
+        fetch(`${apiBaseUrl}/api/clients`),
+        fetch(`${apiBaseUrl}/api/receipts`)
+      ]);
+      const cJson = await cRes.json();
+      const rJson = await rRes.json();
+      if (cJson.success) clients = cJson.data;
+      if (rJson.success) receipts = rJson.data;
+    } catch (err) {
+      console.error('Error loading casillero data:', err);
+    }
+  } else {
+    ensureLocalSeed();
+    clients = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS) || '[]');
+    receipts = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECEIPTS) || '[]');
+  }
+
+  renderReceiptsTable(receipts);
+  renderClientsTable(clients);
+}
+
+function renderReceiptsTable(receipts) {
+  const tbody = document.getElementById('receipts-table-body');
+  if (!tbody) return;
+  if (!receipts.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">No hay recibos de casillero registrados.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = receipts.map(r => {
+    const kg = (Number(r.peso_lb || 0) * 0.453592).toFixed(1);
+    const cbm = (Number(r.volumen_cuft || 0) * 0.0283168).toFixed(2);
+    return `
+      <tr>
+        <td><strong>#${escapeHtml(r.stephy_receipt_no)}</strong></td>
+        <td>${escapeHtml(r.fecha || '-')}</td>
+        <td>${escapeHtml(r.shipper_nombre || '-')}</td>
+        <td><strong>${escapeHtml(r.consignee_nombre || '-')}</strong></td>
+        <td><code style="font-size:12px; background:var(--surface-muted); padding:2px 6px; border-radius:6px;">${escapeHtml(r.trackings || '-')}</code></td>
+        <td>${r.piezas || 1} pza · ${r.peso_lb || 0} lb (${kg} kg) · ${cbm} m³</td>
+        <td><span class="badge-status">${escapeHtml(r.status_stephy || 'Warehouse')}</span></td>
+        <td>
+          <button type="button" class="btn-primary btn-sm" onclick="consolidateReceipt('${escapeJs(r.consignee_nombre || '')}', ${Number(r.piezas) || 1}, ${kg}, ${cbm})">
+            Consolidar LCL
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderClientsTable(clients) {
+  const tbody = document.getElementById('clients-table-body');
+  if (!tbody) return;
+  if (!clients.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No hay clientes registrados.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = clients.map(c => `
+    <tr>
+      <td><strong>${escapeHtml(c.stephy_id ? `#${c.stephy_id}` : 'Local')}</strong></td>
+      <td><strong>${escapeHtml(c.nombre_completo)}</strong></td>
+      <td>
+        <div>${escapeHtml(c.email || 'Sin correo')}</div>
+        <small style="color:var(--text-muted);">${escapeHtml(c.telefono_1 || '')}</small>
+      </td>
+      <td>${escapeHtml(c.ciudad || '-')} → <strong>${escapeHtml(c.destino || 'CARACAS')}</strong></td>
+      <td><span class="badge-status delivered">${escapeHtml(c.estatus || 'Active')}</span></td>
+    </tr>
+  `).join('');
+}
+
+async function handleCreateClient(event) {
+  event.preventDefault();
+  const payload = {
+    nombre_completo: document.getElementById('cli_nombre').value.trim(),
+    email: document.getElementById('cli_email').value.trim(),
+    telefono_1: document.getElementById('cli_telefono').value.trim(),
+    direccion: document.getElementById('cli_direccion').value.trim(),
+    ciudad: document.getElementById('cli_ciudad').value.trim(),
+    destino: document.getElementById('cli_destino').value,
+    syncToStephy: document.getElementById('cli_sync_stephy').checked
+  };
+
+  if (appMode === 'api') {
+    try {
+      const res = await fetch(`${apiBaseUrl}/api/clients`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showToast('❌ ' + (data.error || 'Error creando cliente.'));
+        return;
+      }
+      showToast('✅ Cliente guardado en base de datos.');
+    } catch {
+      showToast('❌ Error conectando con el servidor.');
+      return;
+    }
+  } else {
+    const clients = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS) || '[]');
+    clients.unshift({ id: Date.now(), stephy_id: null, estatus: 'Active', ...payload });
+    localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clients));
+    showToast('✅ Cliente guardado en modo local.');
+  }
+
+  document.getElementById('create-client-form').reset();
+  await loadCasilleroData();
+}
+
+async function handleStephySync() {
+  if (appMode !== 'api') {
+    showToast('ℹ️ La sincronización automática con Stephy requiere el servidor Node activo.');
+    return;
+  }
+  showToast('🔄 Sincronizando con Stephy Tracking...');
+  try {
+    const res = await fetch(`${apiBaseUrl}/api/sync/stephy`, { method: 'POST' });
+    const data = await res.json();
+    showToast((data.success ? '✅ ' : '⚠️ ') + (data.message || 'Sincronización finalizada.'));
+    await loadCasilleroData();
+  } catch {
+    showToast('❌ Error al sincronizar con Stephy Tracking.');
+  }
+}
+
+function consolidateReceipt(consignee, piezas, pesoKg, volumenCbm) {
+  switchTab('admin');
+  const cleanName = consignee.replace(/\s*\[\d+\]\s*$/, '').trim();
+  if (cleanName) document.getElementById('cliente_nombre').value = cleanName;
+  document.getElementById('mbl1_piezas').value = piezas || 1;
+  document.getElementById('mbl1_peso').value = pesoKg || 0;
+  document.getElementById('mbl1_volumen').value = volumenCbm || 0;
+  document.getElementById('codigo_interno').focus();
+  showToast('📦 Datos del casillero cargados en el formulario de Envío LCL.');
 }
