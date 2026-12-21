@@ -3,549 +3,590 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lucero Express | Gestión de Envíos LCL & Tarjetas Smart Wallet</title>
+  <title>Lucero Express | Sistema Interno de Gestión LCL & Finanzas</title>
   <link rel="canonical" href="https://lucero.com.ve/app/" />
 
-  <!-- Favicons Lucero Express -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
   <link rel="shortcut icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
-  <!-- Google Fonts: Inter (Estilo Oficial Lucero Express) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="bg-subtle-grid bg-lucero-light-pattern">
+<body>
+  <div class="app-shell">
 
-  <!-- Top Navigation Header (Estilo paginaweb) -->
-  <header class="site-header">
-    <div class="top-utility-bar">
-      <div class="top-utility-inner">
-        <div class="utility-left">
-          <span class="utility-highlight">✨ Conexión directa China & Miami → Venezuela</span>
-          <span class="utility-muted">📍 Bodega propia en Yiwu & Miami</span>
+    <!-- Left Internal Software Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-left">
+          <img src="./SVG/ISOTIPO.svg" alt="Lucero" class="isotipo">
+          <img src="./SVG/LOGOTIPO-white.svg" alt="Lucero Express" class="logotipo">
         </div>
-        <div class="utility-right">
-          <a href="https://wa.me/584223002525" target="_blank" rel="noopener noreferrer" class="utility-whatsapp">
-            💬 WhatsApp: +58 422 3002525
-          </a>
-          <span style="color:#44403C;">|</span>
-          <a href="https://www.lucero.com.ve" target="_blank" rel="noopener noreferrer" class="utility-link">
-            Ir a lucero.com.ve ↗
-          </a>
-        </div>
+        <span class="sidebar-tag">INTERNO</span>
       </div>
-    </div>
 
-    <div class="main-navbar">
-      <div class="header-container">
-        <a href="#tracking" class="brand-link" onclick="switchTab('tracking'); return false;" aria-label="Lucero Express App">
-          <img src="./SVG/ISOTIPO.svg" alt="Lucero Express Isotipo" class="brand-isotipo">
-          <img src="./SVG/LOGOTIPO.svg" alt="Lucero Express Logotipo" class="brand-logotipo">
-          <span class="brand-app-tag">APP LCL</span>
-        </a>
+      <div class="sidebar-section-label">Finanzas & Operaciones</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" id="tab-resumen" onclick="switchTab('resumen')">
+          <span>📊</span> Resumen Financiero
+        </button>
+        <button type="button" class="nav-item" id="tab-clientes" onclick="switchTab('clientes')">
+          <span>👥</span> Por Cliente
+        </button>
+        <button type="button" class="nav-item" id="tab-envios" onclick="switchTab('envios')">
+          <span>🚢</span> Envíos LCL & Tasas
+        </button>
+        <button type="button" class="nav-item" id="tab-casillero" onclick="switchTab('casillero')">
+          <span>📦</span> Casillero (Stephy)
+        </button>
 
-        <nav class="nav-tabs" aria-label="Navegación de la aplicación">
-          <button class="nav-btn active" id="tab-tracking" onclick="switchTab('tracking')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            Rastreo de Carga
-          </button>
-          <button class="nav-btn" id="tab-admin" onclick="switchTab('admin')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-            Gestión de Envíos
-          </button>
-          <button class="nav-btn" id="tab-wallet" onclick="switchTab('wallet')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-            Tarjetas Wallet
-          </button>
-          <button class="nav-btn" id="tab-casillero" onclick="switchTab('casillero')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
-            Casillero & Clientes
-          </button>
-        </nav>
+        <div class="sidebar-section-label" style="padding-left:8px;">Herramientas</div>
+        <button type="button" class="nav-item" id="tab-wallet" onclick="switchTab('wallet')">
+          <span>💳</span> Tarjetas Wallet
+        </button>
+        <button type="button" class="nav-item" id="tab-tracking" onclick="switchTab('tracking')">
+          <span>🔎</span> Rastreo Rápido
+        </button>
+      </nav>
 
-        <div class="header-actions">
-          <button type="button" class="mode-badge" id="connection-badge" onclick="openSettingsModal()" title="Configurar modo de datos o backend API">
+      <div class="sidebar-footer">
+        <div>Agente: <strong>Lucero Express [132]</strong></div>
+        <div><a href="https://www.lucero.com.ve" target="_blank" rel="noopener noreferrer">Sitio público lucero.com.ve ↗</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <div>
+            <div class="page-title" id="topbar-title">Resumen Financiero & Operativo</div>
+            <div class="page-subtitle" id="topbar-subtitle">Control de cobros, costos operativos, márgenes y carga LCL</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn-secondary btn-sm" onclick="exportShipmentsJson()">Exportar JSON</button>
+          <label class="btn-secondary btn-sm" style="cursor:pointer;">
+            Importar JSON
+            <input type="file" accept="application/json" onchange="importShipmentsJson(event)" style="display:none;">
+          </label>
+          <button type="button" class="mode-badge" id="connection-badge" onclick="openSettingsModal()">
             <span class="dot-online local" id="connection-dot"></span>
             <span id="connection-label">Modo GitHub Pages</span>
           </button>
         </div>
-      </div>
+      </header>
+
+      <main class="content-area">
+
+        <!-- VIEW 1: RESUMEN FINANCIERO (DEFAULT) -->
+        <section id="view-resumen" class="view-section active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Cobrado (Clientes)</div>
+              <div class="kpi-value" id="kpi-cobrado">$0.00</div>
+              <div class="kpi-sub" id="kpi-volumen">0.00 m³ totales</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Costo Nuestro (Operativo)</div>
+              <div class="kpi-value cost" id="kpi-costo">$0.00</div>
+              <div class="kpi-sub" id="kpi-mbls">0 contenedores MBL</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Ganancia Neta</div>
+              <div class="kpi-value profit" id="kpi-ganancia">$0.00</div>
+              <div class="kpi-sub" id="kpi-envios">0 envíos activos</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Margen Promedio</div>
+              <div class="kpi-value" id="kpi-margen">0.0%</div>
+              <div class="kpi-sub">Rentabilidad neta LCL</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Resumen Financiero por Cliente</h2>
+              <button type="button" class="btn-primary btn-sm" onclick="switchTab('envios')">+ Nuevo Envío LCL</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Envíos</th>
+                    <th>Volumen (CBM)</th>
+                    <th>Total Cobrado</th>
+                    <th>Costo Nuestro</th>
+                    <th>Ganancia Neta</th>
+                    <th>Margen</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-clients-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Detalle Financiero por Envío / Contenedor</h2>
+              <span class="badge-pill">Edita tasas y costos desde aquí</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>Master BL</th>
+                    <th>Vol. / Peso</th>
+                    <th>Tasa Cobrada</th>
+                    <th>Cobrado ($)</th>
+                    <th>Costo Nuestro ($)</th>
+                    <th>Ganancia</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-shipments-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: POR CLIENTE (MASTER-DETAIL) -->
+        <section id="view-clientes" class="view-section">
+          <div class="clients-split">
+            <div class="client-list-box">
+              <div class="client-list-search">
+                <input type="text" id="client-filter-input" placeholder="Buscar cliente..." oninput="renderClientsMasterDetail()">
+              </div>
+              <div class="client-list-items" id="client-list-items"></div>
+            </div>
+
+            <div id="client-detail-pane">
+              <!-- Selected client details injected here -->
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top:22px;">
+            <div class="panel-header">
+              <h2>Registrar Nuevo Cliente</h2>
+              <span class="badge-pill">Base de datos interna + Stephy</span>
+            </div>
+            <form id="create-client-form" onsubmit="handleCreateClient(event)">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="cli_nombre">Nombre Completo <span style="color:var(--amber-gold-hover)">*</span></label>
+                  <input type="text" id="cli_nombre" placeholder="Ej: Comercializadora Caracas C.A." required>
+                </div>
+                <div class="form-group">
+                  <label for="cli_email">Correo Electrónico</label>
+                  <input type="email" id="cli_email" placeholder="cliente@empresa.com">
+                </div>
+                <div class="form-group">
+                  <label for="cli_telefono">Teléfono</label>
+                  <input type="text" id="cli_telefono" placeholder="+58 412 0000000">
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="cli_direccion">Dirección</label>
+                  <input type="text" id="cli_direccion" placeholder="Av. Principal, Valencia">
+                </div>
+                <div class="form-group">
+                  <label for="cli_ciudad">Ciudad</label>
+                  <input type="text" id="cli_ciudad" placeholder="Valencia">
+                </div>
+                <div class="form-group">
+                  <label for="cli_destino">Destino Venezuela</label>
+                  <select id="cli_destino">
+                    <option value="CARACAS">CARACAS</option>
+                    <option value="VALENCIA">VALENCIA</option>
+                    <option value="LA GUAIRA">LA GUAIRA</option>
+                    <option value="MARACAIBO">MARACAIBO</option>
+                    <option value="BARQUISIMETO">BARQUISIMETO</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:8px;">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="cli_sync_stephy">
+                  <span>Enviar también (POST) a Stephy Tracking como New Consignee</span>
+                </label>
+                <button type="submit" class="btn-primary btn-sm">Guardar Cliente</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ENVIOS LCL & TASAS -->
+        <section id="view-envios" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Registrar Nuevo Envío LCL con Tasa y Costo</h2>
+              <span class="badge-pill">Auto-crea House BL + 1 Email Onboarding</span>
+            </div>
+
+            <form id="create-shipment-form" onsubmit="handleCreateShipment(event)">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="codigo_interno">Código Interno *</label>
+                  <input type="text" id="codigo_interno" placeholder="Ej: EXP-2026-003" required>
+                </div>
+                <div class="form-group">
+                  <label for="cliente_nombre">Cliente *</label>
+                  <input type="text" id="cliente_nombre" list="clientes-datalist" placeholder="Ej: Importadora Lucero C.A." required>
+                  <datalist id="clientes-datalist"></datalist>
+                </div>
+                <div class="form-group">
+                  <label for="cliente_email">Correo Electrónico Cliente</label>
+                  <input type="email" id="cliente_email" placeholder="cliente@ejemplo.com">
+                </div>
+              </div>
+
+              <div class="mbl-block">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                  <h3 style="font-size:14.5px; font-weight:800;">Contenedor Master BL #1 & Tarifas</h3>
+                  <span class="badge-pill">House BL heredado automático</span>
+                </div>
+
+                <div class="form-grid-4">
+                  <div class="form-group">
+                    <label for="mbl1_numero">Número Master BL *</label>
+                    <input type="text" id="mbl1_numero" placeholder="Ej: MAEU9823471" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_naviera">Naviera / Consolidador</label>
+                    <input type="text" id="mbl1_naviera" value="Maersk Line">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_eta">ETA Llegada</label>
+                    <input type="date" id="mbl1_eta">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_status">Estatus Inicial</label>
+                    <select id="mbl1_status">
+                      <option value="En almacén origen" selected>En almacén origen</option>
+                      <option value="En tránsito marítimo">En tránsito marítimo</option>
+                      <option value="En aduana puerto destino">En aduana puerto destino</option>
+                      <option value="Disponible para entrega">Disponible para entrega</option>
+                      <option value="Entregado">Entregado</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="mbl1_piezas">Piezas / Bultos</label>
+                    <input type="number" id="mbl1_piezas" value="5" min="1">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_peso">Peso Total (kg)</label>
+                    <input type="number" step="0.1" id="mbl1_peso" value="350.5">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_volumen">Volumen (CBM / m³)</label>
+                    <input type="number" step="0.01" id="mbl1_volumen" value="2.45">
+                  </div>
+                </div>
+
+                <div class="form-grid-3" style="margin-top:8px; padding-top:12px; border-top:1px dashed var(--border-light);">
+                  <div class="form-group">
+                    <label for="mbl1_unidad_tarifa">Unidad de Cobro</label>
+                    <select id="mbl1_unidad_tarifa">
+                      <option value="CBM" selected>Por CBM ($/m³)</option>
+                      <option value="KG">Por Peso ($/kg)</option>
+                      <option value="FIJO">Monto Fijo ($)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_tasa">Tasa Cobrada al Cliente ($)</label>
+                    <input type="number" step="0.01" id="mbl1_tasa" value="420.00" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl1_costo">Costo Nuestro ($)</label>
+                    <input type="number" step="0.01" id="mbl1_costo" value="650.00" min="0">
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin:12px 0;">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="toggle-mbl2" onchange="toggleMbl2Form()">
+                  <span>Añadir segundo contenedor Master BL (Posición 2)</span>
+                </label>
+              </div>
+
+              <div id="mbl2-block" class="mbl-block hidden">
+                <h3 style="font-size:14.5px; font-weight:800; margin-bottom:12px;">Contenedor Master BL #2</h3>
+                <div class="form-grid-4">
+                  <div class="form-group">
+                    <label for="mbl2_numero">Número Master BL #2</label>
+                    <input type="text" id="mbl2_numero" placeholder="Ej: MSCU5123908">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_naviera">Naviera</label>
+                    <input type="text" id="mbl2_naviera" value="MSC Cargo">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_eta">ETA</label>
+                    <input type="date" id="mbl2_eta">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_status">Estatus</label>
+                    <select id="mbl2_status">
+                      <option value="En almacén origen" selected>En almacén origen</option>
+                      <option value="En tránsito marítimo">En tránsito marítimo</option>
+                      <option value="En aduana puerto destino">En aduana puerto destino</option>
+                      <option value="Disponible para entrega">Disponible para entrega</option>
+                      <option value="Entregado">Entregado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="mbl2_piezas">Piezas</label>
+                    <input type="number" id="mbl2_piezas" value="2" min="1">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_peso">Peso (kg)</label>
+                    <input type="number" step="0.1" id="mbl2_peso" value="180.0">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_volumen">Volumen (CBM)</label>
+                    <input type="number" step="0.01" id="mbl2_volumen" value="1.15">
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="mbl2_unidad_tarifa">Unidad de Cobro</label>
+                    <select id="mbl2_unidad_tarifa">
+                      <option value="CBM" selected>Por CBM ($/m³)</option>
+                      <option value="KG">Por Peso ($/kg)</option>
+                      <option value="FIJO">Monto Fijo ($)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_tasa">Tasa Cobrada ($)</label>
+                    <input type="number" step="0.01" id="mbl2_tasa" value="420.00" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="mbl2_costo">Costo Nuestro ($)</label>
+                    <input type="number" step="0.01" id="mbl2_costo" value="310.00" min="0">
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn-primary">Guardar Envío LCL</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Listado Operativo de Envíos, Tasas y Estatus</h2>
+              <button type="button" class="btn-secondary btn-sm" onclick="loadAllData()">Refrescar</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>MBL / HBL</th>
+                    <th>Estatus</th>
+                    <th>Tasa / Cobrado</th>
+                    <th>Costo / Ganancia</th>
+                    <th>ETA</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="shipments-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: CASILLERO STEPY -->
+        <section id="view-casillero" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Recibidos en Casillero (Stephy Tracking)</h2>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">
+                  Cuenta origen: <strong>gonavicargo / Lucero Express [132]</strong> (Miami Warehouse)
+                </div>
+              </div>
+              <button type="button" class="btn-primary btn-sm" onclick="handleStephySync()">🔄 Sincronizar con Stephy</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Receipt #</th>
+                    <th>Fecha</th>
+                    <th>Shipper</th>
+                    <th>Consignee</th>
+                    <th>Trackings</th>
+                    <th>Piezas / Peso / Vol.</th>
+                    <th>Estatus</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="receipts-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: TARJETAS WALLET -->
+        <section id="view-wallet" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Tarjetas Smart Wallet (Apple & Google)</h2>
+              <div class="form-group" style="margin-bottom:0; min-width:260px;">
+                <select id="wallet-shipment-select" onchange="renderWalletStudio(this.value)"></select>
+              </div>
+            </div>
+            <div id="wallet-studio-content" class="wallet-studio-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: RASTREO RAPIDO -->
+        <section id="view-tracking" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Buscador Rápido de Guía / House BL</h2>
+            </div>
+            <form id="tracking-form" onsubmit="handleSearch(event)" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <input type="text" id="search-input" placeholder="Ej: EXP-2026-001 o HBL-MAEU9823471..." style="flex:1; min-width:240px; padding:10px 14px; border:1.5px solid var(--border-light); border-radius:var(--radius-sm); font-family:inherit; font-size:14px;" required>
+              <button type="submit" class="btn-primary">Buscar</button>
+            </form>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--text-muted); align-items:center;">
+              <span>Ejemplos:</span>
+              <button type="button" class="btn-secondary btn-sm" onclick="quickSearch('EXP-2026-001')">EXP-2026-001</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="quickSearch('EXP-2026-002')">EXP-2026-002</button>
+            </div>
+          </div>
+          <div id="tracking-result" class="hidden"></div>
+        </section>
+
+      </main>
     </div>
-  </header>
+  </div>
 
-  <!-- Main Content -->
-  <main class="main-container">
-
-    <!-- VIEW 1: PUBLIC CLIENT TRACKING PORTAL -->
-    <section id="view-tracking" class="view-section active">
-      <div class="hero-card">
-        <img src="./SVG/ISOTIPO.svg" alt="" class="hero-watermark">
-        <div class="hero-content">
-          <span class="badge-pill">✨ Rastreo Puerta a Puerta & Consolidado LCL</span>
-          <h1 class="hero-title">Rastreo de Envíos <span>Lucero Express</span></h1>
-          <p class="hero-subtitle">
-            Ingresa tu código interno de seguimiento o número de House BL (HBL) para consultar el estatus en tiempo real y acceder a tu tarjeta digital Apple / Google Wallet.
-          </p>
-
-          <form id="tracking-form" class="search-box" onsubmit="handleSearch(event)">
-            <div class="search-input-wrapper">
-              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="search-input" placeholder="Ej: EXP-2026-001 o HBL-MAEU9823471..." autocomplete="off" required>
-            </div>
-            <button type="submit" class="btn-primary">
-              Rastrear Carga
-            </button>
-          </form>
-
-          <div class="sample-tags">
-            <span>Ejemplos rápidos:</span>
-            <button type="button" onclick="quickSearch('EXP-2026-001')">EXP-2026-001</button>
-            <button type="button" onclick="quickSearch('EXP-2026-002')">EXP-2026-002</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tracking Results Section -->
-      <div id="tracking-result" class="hidden"></div>
-    </section>
-
-    <!-- VIEW 2: ADMIN DASHBOARD -->
-    <section id="view-admin" class="view-section">
-
-      <!-- Metrics Top Cards -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-icon gold">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h7.5"></path><path d="M2 10h20"></path><path d="M6 15h2"></path></svg>
-          </div>
-          <div>
-            <div class="metric-value" id="stat-total-shipments">0</div>
-            <div class="metric-label">Envíos Registrados</div>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-icon blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
-          </div>
-          <div>
-            <div class="metric-value" id="stat-active-mbls">0</div>
-            <div class="metric-label">Contenedores Master BL</div>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-icon green">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-          </div>
-          <div>
-            <div class="metric-value" id="stat-wallet-passes">0</div>
-            <div class="metric-label">Tarjetas Wallet Activas</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Create Shipment Form Card -->
-      <div class="admin-card">
-        <div class="card-header">
-          <h2>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A900" stroke-width="2.4"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-            Registrar Nuevo Envío LCL
-          </h2>
-          <span class="badge-pill">1 Email Onboarding al Crear</span>
-        </div>
-
-        <form id="create-shipment-form" onsubmit="handleCreateShipment(event)">
-          <div class="form-grid-3">
-            <div class="form-group">
-              <label for="codigo_interno">Código Interno <span class="req">*</span></label>
-              <input type="text" id="codigo_interno" placeholder="Ej: EXP-2026-003" required>
-            </div>
-
-            <div class="form-group">
-              <label for="cliente_nombre">Nombre del Cliente <span class="req">*</span></label>
-              <input type="text" id="cliente_nombre" placeholder="Ej: Importadora Lucero C.A." required>
-            </div>
-
-            <div class="form-group">
-              <label for="cliente_email">Correo Electrónico Cliente</label>
-              <input type="email" id="cliente_email" placeholder="cliente@ejemplo.com">
-              <small class="form-hint">Recibirá el único correo de onboarding con su Pase Wallet</small>
-            </div>
-          </div>
-
-          <hr class="form-divider">
-
-          <!-- Master BL #1 -->
-          <div class="mbl-block">
-            <div class="mbl-title-row">
-              <h3>Contenedor Master BL #1 (Posición 1)</h3>
-              <span class="auto-sync-badge">Auto-Crea House BL (HBL) Sincronizado</span>
-            </div>
-
-            <div class="form-grid-4">
-              <div class="form-group">
-                <label for="mbl1_numero">Número Master BL <span class="req">*</span></label>
-                <input type="text" id="mbl1_numero" placeholder="Ej: MAEU9823471" required>
-              </div>
-
-              <div class="form-group">
-                <label for="mbl1_naviera">Naviera / Consolidador</label>
-                <input type="text" id="mbl1_naviera" placeholder="Ej: Maersk Line" value="Maersk Line">
-              </div>
-
-              <div class="form-group">
-                <label for="mbl1_eta">ETA Estimado de Llegada</label>
-                <input type="date" id="mbl1_eta">
-              </div>
-
-              <div class="form-group">
-                <label for="mbl1_status">Estatus Inicial</label>
-                <select id="mbl1_status">
-                  <option value="En almacén origen" selected>En almacén origen</option>
-                  <option value="En tránsito marítimo">En tránsito marítimo</option>
-                  <option value="En aduana puerto destino">En aduana puerto destino</option>
-                  <option value="Disponible para entrega">Disponible para entrega</option>
-                  <option value="Entregado">Entregado</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-grid-3 sub-hbl-group">
-              <div class="form-group">
-                <label for="mbl1_piezas">Piezas / Bultos HBL</label>
-                <input type="number" id="mbl1_piezas" value="5" min="1">
-              </div>
-              <div class="form-group">
-                <label for="mbl1_peso">Peso Total (kg)</label>
-                <input type="number" step="0.1" id="mbl1_peso" value="350.5">
-              </div>
-              <div class="form-group">
-                <label for="mbl1_volumen">Volumen (CBM / m³)</label>
-                <input type="number" step="0.01" id="mbl1_volumen" value="2.45">
-              </div>
-            </div>
-          </div>
-
-          <!-- Master BL #2 Toggle -->
-          <div class="mbl-toggle-row">
-            <label class="checkbox-container">
-              <input type="checkbox" id="toggle-mbl2" onchange="toggleMbl2Form()">
-              <span>Añadir segundo contenedor Master BL (Posición 2)</span>
-            </label>
-          </div>
-
-          <!-- Master BL #2 Form -->
-          <div id="mbl2-block" class="mbl-block hidden">
-            <div class="mbl-title-row">
-              <h3>Contenedor Master BL #2 (Posición 2)</h3>
-            </div>
-
-            <div class="form-grid-4">
-              <div class="form-group">
-                <label for="mbl2_numero">Número Master BL #2</label>
-                <input type="text" id="mbl2_numero" placeholder="Ej: MSCU5123908">
-              </div>
-
-              <div class="form-group">
-                <label for="mbl2_naviera">Naviera / Consolidador</label>
-                <input type="text" id="mbl2_naviera" placeholder="Ej: MSC Cargo" value="MSC Cargo">
-              </div>
-
-              <div class="form-group">
-                <label for="mbl2_eta">ETA Estimado</label>
-                <input type="date" id="mbl2_eta">
-              </div>
-
-              <div class="form-group">
-                <label for="mbl2_status">Estatus Inicial</label>
-                <select id="mbl2_status">
-                  <option value="En almacén origen" selected>En almacén origen</option>
-                  <option value="En tránsito marítimo">En tránsito marítimo</option>
-                  <option value="En aduana puerto destino">En aduana puerto destino</option>
-                  <option value="Disponible para entrega">Disponible para entrega</option>
-                  <option value="Entregado">Entregado</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-grid-3 sub-hbl-group">
-              <div class="form-group">
-                <label for="mbl2_piezas">Piezas HBL #2</label>
-                <input type="number" id="mbl2_piezas" value="2" min="1">
-              </div>
-              <div class="form-group">
-                <label for="mbl2_peso">Peso Total (kg)</label>
-                <input type="number" step="0.1" id="mbl2_peso" value="180.0">
-              </div>
-              <div class="form-group">
-                <label for="mbl2_volumen">Volumen (CBM)</label>
-                <input type="number" step="0.01" id="mbl2_volumen" value="1.15">
-              </div>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn-primary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-              Guardar Envío y Generar Pase Wallet
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Admin Table: Existing Shipments -->
-      <div class="admin-card">
-        <div class="card-header">
-          <h2>Gestión de Envíos y Actualizaciones de Estatus</h2>
-          <div class="toolbar-actions">
-            <button type="button" class="btn-secondary btn-sm" onclick="exportShipmentsJson()">Exportar JSON</button>
-            <label class="btn-secondary btn-sm" style="cursor:pointer;">
-              Importar JSON
-              <input type="file" accept="application/json" onchange="importShipmentsJson(event)" style="display:none;">
-            </label>
-            <button type="button" class="btn-secondary btn-sm" onclick="loadAdminShipments()">Refrescar</button>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Código Envío</th>
-                <th>Cliente</th>
-                <th>Contenedores (MBL)</th>
-                <th>House BL (HBL) Heredado</th>
-                <th>Estatus Actual</th>
-                <th>ETA</th>
-                <th>Wallet</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="shipments-table-body">
-              <tr><td colspan="8" style="text-align:center; padding:24px;">Cargando envíos...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- VIEW 3: SMART WALLET CARDS STUDIO -->
-    <section id="view-wallet" class="view-section">
-      <div class="admin-card">
-        <div class="card-header">
-          <h2>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A900" stroke-width="2.4"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-            Tarjetas de Notificación Smart Wallet (Apple & Google)
-          </h2>
-          <div class="form-group" style="margin-bottom:0; min-width:260px;">
-            <select id="wallet-shipment-select" onchange="renderWalletStudio(this.value)"></select>
-          </div>
-        </div>
-
-        <div id="wallet-studio-content" class="wallet-studio-grid">
-          <!-- Injected dynamically by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: CASILLERO & CLIENTES (STEPY TRACKING) -->
-    <section id="view-casillero" class="view-section">
-      <!-- Sync Header Card -->
-      <div class="admin-card">
-        <div class="card-header">
-          <div>
-            <h2>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A900" stroke-width="2.4"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
-              Recibidos en Casillero (Stephy Tracking)
-            </h2>
-            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
-              Portal origen: <strong>gonavicargo / Lucero Express [132]</strong> (Miami Warehouse)
-            </p>
-          </div>
-          <div class="toolbar-actions">
-            <button type="button" class="btn-primary btn-sm" onclick="handleStephySync()">
-              🔄 Sincronizar con Stephy
-            </button>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Receipt #</th>
-                <th>Fecha</th>
-                <th>Shipper</th>
-                <th>Consignee</th>
-                <th>Trackings</th>
-                <th>Piezas / Peso / Vol.</th>
-                <th>Estatus</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="receipts-table-body">
-              <tr><td colspan="8" style="text-align:center; padding:24px;">Cargando recibos de casillero...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Create Client + Clients Table -->
-      <div class="admin-card">
-        <div class="card-header">
-          <h2>Clientes & Consignees</h2>
-          <span class="badge-pill">Sincronizable con Stephy</span>
-        </div>
-
-        <form id="create-client-form" onsubmit="handleCreateClient(event)" style="margin-bottom:24px;">
-          <div class="form-grid-3">
-            <div class="form-group">
-              <label for="cli_nombre">Nombre Completo <span class="req">*</span></label>
-              <input type="text" id="cli_nombre" placeholder="Ej: Comercializadora Caracas C.A." required>
-            </div>
-            <div class="form-group">
-              <label for="cli_email">Correo Electrónico</label>
-              <input type="email" id="cli_email" placeholder="cliente@empresa.com">
-            </div>
-            <div class="form-group">
-              <label for="cli_telefono">Teléfono</label>
-              <input type="text" id="cli_telefono" placeholder="+58 412 0000000">
-            </div>
-          </div>
-          <div class="form-grid-3">
-            <div class="form-group">
-              <label for="cli_direccion">Dirección</label>
-              <input type="text" id="cli_direccion" placeholder="Av. Principal, Valencia">
-            </div>
-            <div class="form-group">
-              <label for="cli_ciudad">Ciudad</label>
-              <input type="text" id="cli_ciudad" placeholder="Valencia">
-            </div>
-            <div class="form-group">
-              <label for="cli_destino">Destino Venezuela</label>
-              <select id="cli_destino">
-                <option value="CARACAS">CARACAS</option>
-                <option value="VALENCIA">VALENCIA</option>
-                <option value="LA GUAIRA">LA GUAIRA</option>
-                <option value="MARACAIBO">MARACAIBO</option>
-                <option value="BARQUISIMETO">BARQUISIMETO</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:8px;">
-            <label class="checkbox-container">
-              <input type="checkbox" id="cli_sync_stephy">
-              <span>Enviar también (POST) a Stephy Tracking como New Consignee</span>
-            </label>
-            <button type="submit" class="btn-primary btn-sm">Guardar Cliente</button>
-          </div>
-        </form>
-
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Stephy ID</th>
-                <th>Nombre Completo</th>
-                <th>Correo / Teléfono</th>
-                <th>Ciudad / Destino</th>
-                <th>Estatus</th>
-              </tr>
-            </thead>
-            <tbody id="clients-table-body">
-              <tr><td colspan="5" style="text-align:center; padding:24px;">Cargando clientes...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL: Update Master BL Status & Trigger Push Notifications -->
+  <!-- MODAL: Editar Tasa, Costo, Estatus y ETA del Master BL -->
   <div id="update-modal" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modal-title">Actualizar Master BL</h3>
+        <h3 id="modal-title">Editar Envío / Tasa y Costo</h3>
         <button type="button" class="modal-close" onclick="closeUpdateModal()">&times;</button>
       </div>
 
       <form id="update-mbl-form" onsubmit="submitUpdateMBL(event)">
         <input type="hidden" id="update-mbl-id">
+        <input type="hidden" id="update-mbl-vol">
+        <input type="hidden" id="update-mbl-peso">
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="update-unidad">Unidad Tarifa</label>
+            <select id="update-unidad" onchange="recalcModalFinance()">
+              <option value="CBM">Por CBM ($/m³)</option>
+              <option value="KG">Por Peso ($/kg)</option>
+              <option value="FIJO">Monto Fijo ($)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="update-tasa">Tasa Cobrada ($)</label>
+            <input type="number" step="0.01" id="update-tasa" oninput="recalcModalFinance()" required>
+          </div>
+          <div class="form-group">
+            <label for="update-monto">Total Cobrado ($)</label>
+            <input type="number" step="0.01" id="update-monto" oninput="updateModalPreviewOnly()" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="update-costo">Cuánto nos costó (Costo Nuestro $)</label>
+          <input type="number" step="0.01" id="update-costo" oninput="updateModalPreviewOnly()" required>
+        </div>
+
+        <div class="finance-preview-box">
+          <div>
+            <div class="lbl">Cobrado</div>
+            <div class="val" id="prev-cobrado" style="color:var(--amber-gold);">$0.00</div>
+          </div>
+          <div>
+            <div class="lbl">Costo</div>
+            <div class="val" id="prev-costo">$0.00</div>
+          </div>
+          <div>
+            <div class="lbl">Ganancia / Margen</div>
+            <div class="val" id="prev-ganancia" style="color:#34D399;">$0.00 (0%)</div>
+          </div>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border-light); margin:16px 0;">
 
         <div class="inheritance-alert">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <div>
-            <strong>Regla de Herencia Activa:</strong> El House BL (HBL) vinculado actualizará automáticamente su estatus y ETA para reflejar el de este Master BL.
+          Al cambiar el estatus o ETA, el <strong>House BL</strong> se sincroniza automáticamente y se dispara solo notificación Push Wallet (sin email).
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="update-status">Estatus de Carga</label>
+            <select id="update-status" required>
+              <option value="En almacén origen">1. En almacén origen</option>
+              <option value="En tránsito marítimo">2. En tránsito marítimo</option>
+              <option value="En aduana puerto destino">3. En aduana puerto destino</option>
+              <option value="Disponible para entrega">4. Disponible para entrega</option>
+              <option value="Entregado">5. Entregado</option>
+            </select>
           </div>
-        </div>
-
-        <div class="notification-policy-alert">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-          <div>
-            <strong>Política de Notificación:</strong> Esta actualización enviará <strong>ÚNICAMENTE Notificaciones PUSH</strong> a los dispositivos Apple & Google Wallet registrados. <u>No se enviará ningún correo electrónico</u>.
+          <div class="form-group">
+            <label for="update-eta">ETA Llegada</label>
+            <input type="date" id="update-eta">
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="update-status">Nuevo Estatus de Carga</label>
-          <select id="update-status" required>
-            <option value="En almacén origen">1. En almacén origen</option>
-            <option value="En tránsito marítimo">2. En tránsito marítimo</option>
-            <option value="En aduana puerto destino">3. En aduana puerto destino</option>
-            <option value="Disponible para entrega">4. Disponible para entrega</option>
-            <option value="Entregado">5. Entregado</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="update-eta">Nueva Fecha Estimada de Llegada (ETA)</label>
-          <input type="date" id="update-eta">
-        </div>
-
-        <div class="form-group">
-          <label for="update-naviera">Naviera / Consolidador</label>
-          <input type="text" id="update-naviera">
+          <div class="form-group">
+            <label for="update-naviera">Naviera</label>
+            <input type="text" id="update-naviera">
+          </div>
         </div>
 
         <div class="modal-footer">
           <button type="button" class="btn-secondary" onclick="closeUpdateModal()">Cancelar</button>
-          <button type="submit" class="btn-primary">
-            Sincronizar y Enviar Push
-          </button>
+          <button type="submit" class="btn-primary">Guardar Cambios</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Connection & GitHub Pages Settings -->
+  <!-- MODAL: Configuración de Conexión -->
   <div id="settings-modal" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Configuración de Conexión (API / GitHub Pages)</h3>
+        <h3>Configuración de Conexión</h3>
         <button type="button" class="modal-close" onclick="closeSettingsModal()">&times;</button>
       </div>
-
-      <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">
-        Esta app funciona 100% de forma estática en <strong>GitHub Pages</strong> usando almacenamiento local del navegador, o conectada a tu servidor Node/Express + SQLite.
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+        Funciona en <strong>GitHub Pages</strong> (almacenamiento local del navegador) o conectado a tu servidor Node/SQLite.
       </p>
-
       <div class="form-group">
         <label for="api-url-input">URL del Servidor Backend (opcional)</label>
-        <input type="url" id="api-url-input" placeholder="Ej: https://api.lucero.com.ve (dejar vacío para auto-detectar)">
-        <small class="form-hint">Si está vacío y no hay servidor local en el mismo origen, la app usa Modo GitHub Pages (LocalStorage).</small>
+        <input type="url" id="api-url-input" placeholder="Ej: https://api.lucero.com.ve">
       </div>
-
-      <div class="modal-footer" style="justify-content: space-between; flex-wrap:wrap;">
+      <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
         <button type="button" class="btn-danger-outline" onclick="resetDemoData()">Restaurar Datos Demo</button>
         <div style="display:flex; gap:10px;">
           <button type="button" class="btn-secondary" onclick="closeSettingsModal()">Cerrar</button>
@@ -555,24 +596,7 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toast-container" class="toast-container"></div>
-
-  <!-- Footer (Estilo paginaweb) -->
-  <footer class="site-footer">
-    <img src="./SVG/ISOLOGO.svg" alt="" class="footer-watermark">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="./SVG/LOGOTIPO-white.svg" alt="Lucero Express">
-        <p>Puente logístico entre China, EE.UU. y Venezuela. Sistema interno de gestión LCL y tarjetas Smart Wallet.</p>
-      </div>
-      <div class="footer-meta">
-        <div>&copy; 2026 Lucero Express. Todos los derechos reservados.</div>
-        <div>Sitio principal: <a href="https://www.lucero.com.ve" target="_blank" rel="noopener noreferrer">lucero.com.ve</a></div>
-      </div>
-    </div>
-  </footer>
-
   <script src="./app.js"></script>
 </body>
 </html>
