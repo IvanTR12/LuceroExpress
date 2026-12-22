@@ -1193,8 +1193,8 @@ function openGoogleWallet(code) {
   if (!s) return;
   const m = (s.master_bls && s.master_bls[0]) || {};
   const payload = {
-    id: `3388000000000000000.${s.codigo_interno}_MBL1`,
-    classId: '3388000000000000000.lucero_lcl_shipment',
+    id: `3388000000023261028.${s.codigo_interno}_MBL1`,
+    classId: '3388000000023261028.lucero_lcl_shipment',
     state: 'ACTIVE',
     cardTitle: { defaultValue: { language: 'es-419', value: 'LUCERO EXPRESS LCL' } },
     header: { defaultValue: { language: 'es-419', value: s.cliente_nombre } },
